@@ -1,0 +1,140 @@
+/* 1. Reset the default Vite #root wrapper */
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* 2. Main Flex Layout (Split Screen) */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Prevents scrollbars */
+  background-color: #050a14; /* Deep dark blue for hackathon theme */
+  color: #e0f7fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 3. Left Sidebar (Controls & Data) */
+.sidebar {
+  width: 400px;
+  min-width: 400px;
+  background: rgba(10, 15, 30, 0.95);
+  border-right: 2px solid #00e5ff;
+  padding: 25px;
+  overflow-y: auto;
+  box-shadow: 5px 0 20px rgba(0, 229, 255, 0.1);
+  z-index: 10;
+}
+
+.brand-title {
+  color: #00e5ff;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: rgba(0, 229, 255, 0.3);
+  margin-bottom: 20px;
+}
+
+/* 4. Results & Sensor Data Layout */
+.results h3 {
+  color: #88c0d0;
+  margin-bottom: 5px;
+}
+
+.results h1 {
+  font-size: 4rem;
+  margin: 0 0 15px 0;
+  text-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.action-box, .sensor-box {
+  background: rgba(0, 229, 255, 0.05);
+  border-left: 4px solid #00e5ff;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 0 8px 8px 0;
+}
+
+.action-box h4, .sensor-box h4 {
+  margin-top: 0;
+  color: #00e5ff;
+  margin-bottom: 10px;
+}
+
+.action-box ul {
+  padding-left: 20px;
+  color: #ffd700;
+  line-height: 1.6;
+}
+
+.sensor-box p {
+  margin: 8px 0;
+  font-family: monospace;
+  font-size: 1.05rem;
+}
+
+/* Utility Classes */
+.text-red { color: #ff4d4d !important; }
+.text-green { color: #00ff88 !important; }
+.fade-in { animation: fadeIn 0.5s ease-in; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 5. Right Map Area */
+.map-container {
+  flex: 1; /* Takes up all remaining space to the right */
+  position: relative;
+  background: #000; /* Placeholder before Cesium loads */
+}
+
+/* 6. Emergency Alert Overlay */
+.emergency-alert {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff0000;
+  color: white;
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-align: center;
+  letter-spacing: 1px;
+  z-index: 2000;
+  border: 2px solid white;
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+  animation: pulse 1s infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0% { transform: translateX(-50%) scale(1); box-shadow: 0 0 20px rgba(255,0,0,0.5); }
+  50% { transform: translateX(-50%) scale(1.03); box-shadow: 0 0 40px rgba(255,0,0,1); }
+  100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 20px rgba(255,0,0,0.5); }
+}

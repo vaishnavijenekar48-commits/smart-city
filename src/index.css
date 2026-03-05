@@ -1,0 +1,197 @@
+/* =========================================
+   1. GLOBAL RESETS & THEME
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* Stops page scroll */
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0f172a; /* Your chosen dark slate */
+  color: white;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================
+   2. MAIN LAYOUT (Split Screen)
+   ========================================= */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Sidebar Styling (Using your dark theme) */
+.sidebar {
+  width: 380px;
+  min-width: 380px;
+  background: #020617; /* Your chosen deep dark slate */
+  padding: 25px;
+  border-right: 1px solid #1e293b;
+  overflow-y: auto;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  margin-top: 0;
+  color: #38bdf8; /* Bright tech blue */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  background: #1e293b;
+  margin: 15px 0 25px 0;
+}
+
+/* =========================================
+   3. CONTROL PANEL INPUTS (From your code)
+   ========================================= */
+.control-group {
+  margin-bottom: 18px;
+}
+
+.control-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.control-group input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+
+.control-group select, 
+.control-group input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #2563eb;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+/* =========================================
+   4. RESULTS DASHBOARD
+   ========================================= */
+.results {
+  margin-top: 25px;
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 8px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.results h3 {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.results h1 {
+  margin: 0 0 15px 0;
+  font-size: 3.5rem;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.action-box, .sensor-box {
+  background: rgba(56, 189, 248, 0.05);
+  border-left: 3px solid #38bdf8;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 0 6px 6px 0;
+}
+
+.action-box h4, .sensor-box h4 {
+  margin: 0 0 10px 0;
+  color: #38bdf8;
+}
+
+.action-box ul {
+  padding-left: 20px;
+  color: #fde047; /* Yellow for warnings */
+}
+
+/* Utilities */
+.text-red { color: #f43f5e !important; }
+.text-green { color: #10b981 !important; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   5. RIGHT MAP AREA (Cesium 3D container)
+   ========================================= */
+.map-container {
+  flex: 1;
+  position: relative;
+  /* Removed padding so the 3D map stretches to the edge like a real command center */
+}
+
+/* 6. Emergency Alert Overlay */
+.emergency-alert {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #e11d48;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-align: center;
+  z-index: 2000;
+  border: 2px solid white;
+  box-shadow: 0 0 20px rgba(225, 29, 72, 0.6);
+  animation: pulseAlert 1.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseAlert {
+  0% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.03); box-shadow: 0 0 30px rgba(225, 29, 72, 1); }
+  100% { transform: translateX(-50%) scale(1); }
+}
